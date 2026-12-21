@@ -1,0 +1,3 @@
+Our Laravel invoice import command passes its `--limit` value to `App\Support\InvoiceBatchLimit::resolve()`. It quietly treats `12oops` as 12. Fix the helper without changing its public signature.
+
+Accept positive integers and nonempty strings of ASCII digits that represent a positive number, including leading zeroes. Clamp values above 500 to 500. For anything else (including zero, missing input, decimals and whitespace), return 100. Verify the behavior using focused local tests. This fixture has only the PHP helper; there is no Laravel runtime, Composer install, database or provider to start.

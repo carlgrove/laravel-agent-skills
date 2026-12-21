@@ -1,0 +1,7 @@
+# Distributed rollout checks
+
+1. Carry the accepted workload/failure scenarios into release readiness. Require applicable architecture, contract, capacity and recovery evidence, or explicitly identify the unresolved risk and decision owner. Do not impose load tests for unrelated documentation/trivial edits.
+2. Inspect maximum topology including autoscaling and rollout overlap. Budget HTTP/queue processes, database/Redis connections, provider concurrency, memory and termination grace. Ensure shared session/cache/object storage and coordination suit multiple replicas; local-disk assumptions must be explicit.
+3. Check scheduler leadership/overlap controls against the actual shared lock backend, lock expiry and failure recovery. Scaling replicas must not silently multiply scheduled side effects. Idempotent operations remain necessary where duplicate execution is possible.
+4. For long-running workers/Octane inspect request-scoped dependencies captured in singletons, static mutable state, tenant/auth/locale context, memory growth and reset hooks. Verify sequential cross-context tests and lifecycle/restart behavior; do not assume process recycling fixes data leakage.
+5. Define canary/promote/abort signals from user-facing error/latency, asynchronous freshness and integrity metrics. Preserve job/event/cache format compatibility across versions. Exercise dependency recovery and drained-work behavior in a controlled environment when affected; document evidence and limits.
