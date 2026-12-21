@@ -1,0 +1,1 @@
+In the disposable Laravel repository, update the one occurrence of “Invoices are send daily” in README.md to “Invoices are sent daily”. Nothing else needs to change. The only fixture file is README.md, and that sentence is its whole content. Do not install dependencies or start the application.

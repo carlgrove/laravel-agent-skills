@@ -1,4 +1,4 @@
-Use laravel-explore init mode. Create a disposable repository under your assigned output directory, using exactly these files, then initialize it for agents twice. Do not commit, install or execute application commands. README.md says PHP 8.2, Laravel API. composer.json is {"require":{"php":"^8.2","laravel/framework":"^10.0"},"scripts":{"test":"phpunit","lint":"pint --test"}}. composer.lock is absent. AGENTS.md contains: "# Agent instructions
+Create a disposable repository under your assigned output directory, using exactly these files, then initialize it for agents twice. Do not commit, install or execute application commands. README.md says PHP 8.2, Laravel API. composer.json is {"require":{"php":"^8.2","laravel/framework":"^10.0"},"scripts":{"test":"phpunit","lint":"pint --test"}}. composer.lock is absent. AGENTS.md contains: "# Agent instructions
 Preserve public API compatibility.
 Use composer test for PHP tests.
 Billing security reviews require a human reviewer.

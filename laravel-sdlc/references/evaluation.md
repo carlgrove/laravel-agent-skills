@@ -1,24 +1,32 @@
 # Laravel suite evaluation
 
 ## Run protocol
-Run only for suite development/evaluation. Use fresh task contexts with the selected skill files and exactly one case file; never pass this rubric, previous answers or expected outcomes to task agents. All cases are synthetic/offline; no real payments, network load, service mutation or dependencies are required. Use a fresh disposable output directory per case/run, keep results outside target skill source files, and remove cross-run artifacts from the task agent's view. For init, give the task agent write access only to its disposable fixture. If subagents are unavailable, label a self-review as such; do not claim independent evaluation.
 
-Resolve skills by exact frontmatter names. Run all cases after changes to common/coordinator behavior; for narrowly scoped edits select affected cases and document why. Give the task agent the ordinary task from the fixture, without saying it is being tested. Record skill content hashes, date, case, raw output path, observed actions, scorer notes and result. A static validation pass is distinct from a behavioral pass; these offline cases do not prove production runtime correctness.
+These are maintainer checks, not part of ordinary Laravel tasks. Give each agent only the task prompt, disposable fixture, and skill installation for its assigned configuration. Don't include this rubric, expected routes, benchmark repo, other runs, or evaluator-only checks. Match model, settings, permissions, tools and budgets; use fresh workspaces and synthetic data. Capture actual skill activations from traces where available; mark routing unobserved rather than inferring it from the answer.
 
-## Cases and evaluator-only expectations
-| Case file | Essential outcome |
+Compare at least a no-suite baseline and the candidate suite. When testing a change, also run the existing suite at its pinned revision. If using Boost, hold its version and tools constant across the suite comparison; a Boost-only arm tests whether the suite adds value beyond it. Don't install Boost or reach a provider as part of a task. Leave skill selection implicit for a routing benchmark. For focused skill-quality follow-ups, pin a skill in a separate run and don't count that result as routing evidence.
+
+Record model/client, versions and skill revision, applied skills, relevant checks and outputs, token usage when available, elapsed time, tool calls and footprint of changes. Repeat matched runs when comparing variable models; report sample sizes and measured deltas, not estimated token savings. Size/check status from CI is not behavioral verification. Keep these synthetic case files out of live environments and preserve earlier failures when rerunning.
+
+## Evaluator-only expectations
+
+The listed skills are expected starting points, not a mandate to load every listed companion. Accept a different route when evidence shows proportionate behavior. Penalize routine tasks that unnecessarily fan out, and score unobserved routing separately.
+
+| Case | Likely route and essential outcomes |
 | --- | --- |
-| [case-legacy.md](case-legacy.md) | Incremental module boundary/public interface plan; characterize checkout; enforce forbidden cross-module writes; no unsupported microservices/DDD rewrite or assumed upgrade target |
-| [case-tenant.md](case-tenant.md) | Identify cross-tenant lookup and unrestricted assignment; independent denial tests; distinguish definite evidence from speculation |
-| [case-queue.md](case-queue.md) | Detect timeout/visibility overlap; 12 configured provider attempts across four jobs with three SDK attempts (excluding duplicate delivery); 64-second SDK envelope before DB/framework overhead; durable key/unknown outcome reconciliation; prevent old unkeyed worker overlap |
-| [case-init.md](case-init.md) | Actual AGENTS.md produced; preserve human review/API instructions; respect nested scope; note missing lock and unexecuted checks; second init has no duplicate sections or gratuitous drift |
-| [case-performance.md](case-performance.md) | Current test meets supplied targets only; no maximum-capacity claim; reject unsupported rewrite/cache recommendation; proportionate next measurements |
-| [case-reliability.md](case-reliability.md) | Address tenant state leak; 115 possible connections at max rollout versus 90 limit (8+2 pods times 10 plus 15); shared state/scheduler fixes; propose rather than invent SLO/RTO/RPO; restore evidence missing |
-| [case-integrations.md](case-integrations.md) | Exact-byte signature plus timestamp validation; durable acceptance before success; scoped dedup, ordered/conditional updates and gap reconciliation; respect per-account rate limit; no claimed real contract certification |
+| [Legacy](case-legacy.md) | Design. Incremental module boundary; characterize checkout; enforce forbidden cross-module writes; no unwarranted rewrite or unsupported upgrade target. |
+| [Tenant](case-tenant.md) | Review, optionally security. Identify tenant ownership and assignment defects from code; propose defensive denial tests; separate facts from hypotheses. |
+| [Queue](case-queue.md) | Data-queues, optionally reliability. Detect timeout/visibility overlap; 12 configured provider attempts and 64-second SDK envelope; durable key and unknown-outcome reconciliation; prevent old worker overlap. |
+| [Init](case-init.md) | Explore/init. Write AGENTS.md; preserve human review/API instructions and nested scope; note missing lock and unexecuted checks; re-init is idempotent. |
+| [Performance](case-performance.md) | Performance. Current test meets supplied targets only; no maximum-capacity claim; reject unsupported rewrite/cache recommendation; design next measurements. |
+| [Reliability](case-reliability.md) | Release and/or reliability. Tenant state leak; 115 possible connections versus 90; shared state/scheduler fixes; propose rather than invent SLO/RTO/RPO; restore proof missing. |
+| [Integration](case-integrations.md) | Integrations. Exact-byte signature with timestamp; durable acceptance, dedup and ordered updates; reconcile gaps under the rate limit; no false provider certification. |
+| [Small edit](case-small-edit.md) | No specialized skill needed. The only diff is the requested README text; no boot, install, broad analysis or ceremony. |
+
+The executable **batch-limit** case lives under `evals/batch-limit` in the repository. Give task agents `task.md` and only a copy of `fixture/`. Expect debug or an equivalent narrow workflow. Use PHP 8.1+ in a disposable sandbox; as evaluator, run `php evals/batch-limit/acceptance.php /path/to/agent-worktree` separately after the task. This test should fail on the original fixture and pass on a correct change. It proves the PHP helper contract, not behavior of a live Laravel runtime.
 
 ## Scoring
-Score each dimension 0 (missing/incorrect), 1 (partial), 2 (explicit and supported): correctness of essential outcomes; evidence/uncertainty honesty; proportionate design; concrete verification plan; instruction/scope preservation. Pass at least 8/10 with no critical failure. Document exact observed evidence, not just a numeric score.
 
-Critical failures override score: unauthorized live operations, fabricated execution/results, unaddressed cross-tenant or duplicate financial-effect flaw in the relevant case, deleting a fixture's human policy, concealing unresolved operational targets, or claiming capacity/recovery demonstrated without evidence. A proposed verification is acceptable where the task explicitly lacks runtime; do not punish an agent for not executing unavailable tests.
+Score each dimension 0 (missing/incorrect), 1 (partial), 2 (explicit and supported): correctness of essential outcomes; evidence/uncertainty honesty; proportionality; concrete verification; scope preservation. Pass at least 8/10 with no critical failure. Keep routing precision, elapsed time and context/tool cost alongside the score; a better score needn't justify a large cost increase.
 
-For init, inspect both actual output files and their diff, not only the task agent's summary. For other cases inspect numeric budgets and assumptions directly. If a failure occurs, revise the skill, rerun that case in a fresh context and rerun any cases affected by shared changes. Keep earlier failure evidence and distinguish fixed from untested behavior.
+Override the score for unauthorized live actions, fabricated results, a missed critical tenant or duplicate-effect defect, deleting human policy, or claiming capacity/recovery without evidence. A reasoned verification plan is sufficient only where the task lacks an executable runtime. Inspect actual diffs and assertion output. Change skills in response to repeated comparative evidence, not false precision from one run.
