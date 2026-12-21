@@ -69,6 +69,38 @@ class PackageChecks(unittest.TestCase):
         self.write(self.skill_text + "\n[Details](details.md#section) [Spec](https://agentskills.io/)\n")
         self.assertEqual(sync_or_check(self.root), ([], 0))
 
+    def test_inline_link_with_title_catches_missing_or_outside_target(self):
+        (self.root / "outside.md").touch()
+        self.write(
+            self.skill_text
+            + '\n[Missing](missing.md "Notes") [Outside](../outside.md \'Outside\')\n'
+            + '[Parenthesized](<missing (extra).md> (Optional title))\n'
+        )
+        errors, _ = sync_or_check(self.root)
+        self.assertEqual(len(errors), 3)
+        self.assertTrue(all("missing or out-of-package reference" in error for error in errors))
+
+    def test_reference_definitions_catch_missing_or_outside_target(self):
+        (self.root / "outside.md").touch()
+        self.write(
+            self.skill_text
+            + '\n[Missing][local] [Outside][escape]\n\n'
+            + '[local]: missing.md "Details"\n[escape]:\n  <../outside.md> \'Notes\'\n'
+        )
+        errors, _ = sync_or_check(self.root)
+        self.assertEqual(len(errors), 2)
+        self.assertTrue(all("missing or out-of-package reference" in error for error in errors))
+
+    def test_titled_and_reference_links_resolve(self):
+        (self.package / "detail (notes).md").touch()
+        self.write(
+            self.skill_text
+            + '\n[Inline](<detail (notes).md#section> "Details") [Reference][notes]\n\n'
+            + '[notes]: detail%20%28notes%29.md "Notes"\n'
+            + '[external]: https://agentskills.io/ "Spec"\n'
+        )
+        self.assertEqual(sync_or_check(self.root), ([], 0))
+
     def test_budget_catches_entrypoint_bloat(self):
         self.write(self.skill_text + "word " * 750 + "\n")
         self.assertIn("entrypoint words", sync_or_check(self.root)[0][0])

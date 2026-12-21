@@ -14,7 +14,15 @@ CONTRACT = "maintenance/shared-contract.md"
 START = "<!-- shared-contract:start -->"
 END = "<!-- shared-contract:end -->"
 NAME_RE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
-LINK_RE = re.compile(r"\]\((<?[^\s)]+>?)\)")
+# This is a destination check, not a general Markdown parser. Use angle
+# brackets or percent encoding for paths with spaces or parentheses.
+LINK_DESTINATION = r"(<[^<>\r\n]+>|[^\s<>()]+)"
+LINK_TITLE = r"""(?:"(?:\\.|[^"\\\r\n])*"|'(?:\\.|[^'\\\r\n])*'|\((?:\\.|[^()\\\r\n])*\))"""
+INLINE_LINK_RE = re.compile(r"\]\([ \t\n]*" + LINK_DESTINATION + r"(?:[ \t\n]+" + LINK_TITLE + r")?[ \t\n]*\)")
+REFERENCE_LINK_RE = re.compile(
+    r"^ {0,3}\[(?!\^)[^\]\r\n]+\]:[ \t]*(?:\n[ \t]*)?" + LINK_DESTINATION + r"(?=\s|$)",
+    re.MULTILINE,
+)
 ICON_RE = re.compile(r"^\s*icon_(?:small|large):\s*(\S+)\s*$", re.MULTILINE)
 CORE_WORD_LIMIT = 155
 ENTRY_WORD_LIMIT = 750
@@ -68,7 +76,9 @@ def check_target(source, boundary, target, base=None):
 
 def check_package(skill):
     for path in sorted(skill.rglob("*.md")):
-        for target in LINK_RE.findall(path.read_text(encoding="utf-8")):
+        markdown = path.read_text(encoding="utf-8")
+        targets = INLINE_LINK_RE.findall(markdown) + REFERENCE_LINK_RE.findall(markdown)
+        for target in targets:
             if error := check_target(path, skill, target):
                 yield error
     metadata = skill / "agents/openai.yaml"

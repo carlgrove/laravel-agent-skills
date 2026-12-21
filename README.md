@@ -49,6 +49,6 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts
 python3 scripts/skills.py stats
 ```
 
-Edit [the shared contract](maintenance/shared-contract.md) once, then run `python3 scripts/skills.py sync` and commit the rendered changes. Use `python3 scripts/skills.py stats --base <local-git-ref>` to compare entrypoint sizes. The reported sizes are file words, not model tokens. The validator checks this repo's frontmatter convention, generated block drift, package-relative resources and word budgets.
+Edit [the shared contract](maintenance/shared-contract.md) once, then run `python3 scripts/skills.py sync` and commit the rendered changes. Use `python3 scripts/skills.py stats --base <local-git-ref>` to compare entrypoint sizes. The reported sizes are file words, not model tokens. The validator checks this repo's frontmatter convention, generated block drift, package-relative resources and word budgets. The local link check covers inline Markdown links and reference definitions, including titles; use angle brackets or percent encoding for destinations with spaces or parentheses.
 
-Use the [evaluation protocol](laravel-sdlc/references/evaluation.md) to compare actual routing and outcomes in isolated model runs. A green static check does not mean the workflows have passed behavioral evaluation.
+Use the [maintainer-only evaluation protocol](evals/README.md) to compare actual routing and outcomes in isolated model runs. Copy only skill directories to task-agent installs; keep `evals/` in the evaluator checkout. A green static check does not mean the workflows have passed behavioral evaluation.
