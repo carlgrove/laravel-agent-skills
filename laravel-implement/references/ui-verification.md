@@ -1,0 +1,6 @@
+# Verify user-facing Laravel changes
+
+1. Identify the actual route, component, frontend stack and its versions. Reuse the app's form, layout, component and build conventions. With Laravel Boost already available, use its version-matched docs or installed package skill only if the affected API is uncertain.
+2. Keep validated data and authorization on the server. With Livewire, treat public properties and action arguments as client-controlled and reauthorize each write. With Inertia, keep round-trip validation errors, redirects and history/state behavior consistent with the existing form patterns. With Blade, prefer escaped output, existing error components, CSRF and standard form controls.
+3. Cover applicable states: initial, pending, invalid, empty, success and failure. Name form controls, associate field errors, preserve keyboard access and keep focus usable after a validation or dialog update. Prevent accidental duplicate submissions without treating client controls as an idempotency guarantee.
+4. Verify the user-facing path in the existing local test/browser setup when behavior depends on rendering, JS, focus, or navigation. Walk the happy path and one relevant error or permission case with disposable users. Check persistence separately. Don't add a browser stack if equivalent existing evidence is enough; say which browser behavior wasn't exercised.

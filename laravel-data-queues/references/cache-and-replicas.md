@@ -1,0 +1,8 @@
+# Cache and replica guarantees
+
+1. Before adding a cache, identify the authoritative data, owner, query cost and allowed staleness. Define key dimensions including tenant, authorization-dependent visibility, locale and schema version where applicable. Never let a cache hit bypass authorization.
+2. Specify TTL, negative caching, invalidation triggers, commit ordering and rebuild ownership. Analyze concurrent fill-versus-invalidate races; invalidating after a commit alone may not prevent an older reader repopulating stale data. Select a measured strategy such as versioned keys or coordinated fills when the consistency requirement demands it.
+3. Bound rebuild concurrency and waiting; evaluate stampede protection, TTL jitter and stale-while-revalidate only when stale results are permitted. Inspect driver/version support before choosing tags or locks. Define cache outage/fallback behavior and prove it will not overwhelm the source database.
+4. For distributed locks define shared store, owner token, lease duration/expiry and safe release. A lease may expire while work continues; protect correctness-critical writes with database constraints/version checks or a fencing mechanism where supported. Do not treat an advisory cache lock as permanent ownership.
+5. For replicas specify lag tolerance, read-after-write and transaction routing. Framework sticky reads may cover only the current request lifecycle; prove cross-request/job consistency separately. Keep critical reads on the authoritative path when required.
+6. Test tenant key separation, invalidation after rollback/commit, concurrent refill, stale/negative results, cache outage and replica lag for the selected guarantee. Use isolated real backends where fake/in-memory behavior cannot prove it.
